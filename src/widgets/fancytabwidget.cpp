@@ -444,10 +444,6 @@ void FancyTabWidget::contextMenuEvent(QContextMenuEvent *e) {
 
 QColor FancyTabWidget::DefaultTabbarBgColor() {
 
-  QColor color = Utilities::StyleHighlightColor();
-  if (Utilities::IsColorDark(color)) {
-    color = color.lighter(130);
-  }
-  return color;
+  return QColor(0x19, 0x19, 0x1b);
 
 }

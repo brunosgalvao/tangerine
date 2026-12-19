@@ -64,3 +64,21 @@ QToolButton::menu-button[accessibleName="MenuPopupToolButton"] {
   width: 16px;
   border: none;
 }
+
+/* Tangerine */
+QHeaderView::section { background-color: %palette-window; border: none; padding: 6px 8px; }
+QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 0; }
+QScrollBar::handle { background: %palette-button; border-radius: 5px; min-height: 30px; min-width: 30px; }
+QScrollBar::handle:hover { background: %palette-highlight; }
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page { background: none; border: none; width: 0; height: 0; }
+QLineEdit { background-color: %palette-base; border: 1px solid %palette-button; border-radius: 8px; padding: 4px 8px; }
+QLineEdit:focus { border-color: %palette-highlight; }
+QMenu { border: 1px solid %palette-button; padding: 4px; }
+QMenu::item { padding: 6px 24px; border-radius: 6px; }
+QMenu::item:selected { background-color: %palette-highlight; color: %palette-highlighted-text; }
+
+TrackSliderSlider::groove:horizontal { height: 4px; border-radius: 2px; background: #333337; }
+TrackSliderSlider::sub-page:horizontal { height: 4px; border-radius: 2px; background: #f26b38; }
+TrackSliderSlider::handle:horizontal { width: 12px; height: 12px; margin: -4px 0; border-radius: 6px; background: #eaeaea; }
+TrackSliderSlider::handle:horizontal:disabled { background: #55555a; }

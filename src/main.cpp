@@ -197,8 +197,8 @@ int main(int argc, char *argv[]) {
   mac::MacMain();
 #endif
 
-  QCoreApplication::setApplicationName(u"Strawberry"_s);
-  QCoreApplication::setOrganizationName(u"Strawberry"_s);
+  QCoreApplication::setApplicationName(u"Tangerine"_s);
+  QCoreApplication::setOrganizationName(u"Tangerine"_s);
   QCoreApplication::setApplicationVersion(QStringLiteral(STRAWBERRY_VERSION_DISPLAY));
   QCoreApplication::setOrganizationDomain(u"strawberrymusicplayer.org"_s);
 
@@ -265,8 +265,8 @@ int main(int argc, char *argv[]) {
   Utilities::IncreaseFDLimit();
 #endif
 
-  QGuiApplication::setApplicationDisplayName(u"Strawberry Music Player"_s);
-  QGuiApplication::setDesktopFileName(u"org.strawberrymusicplayer.strawberry"_s);
+  QGuiApplication::setApplicationDisplayName(u"Tangerine"_s);
+  QGuiApplication::setDesktopFileName(u"tangerine"_s);
   QGuiApplication::setQuitOnLastWindowClosed(false);
 
   QApplication a(argc, argv);
@@ -338,6 +338,35 @@ int main(int argc, char *argv[]) {
 #endif
     }
     qLog(Debug) << "Style:" << current_style;
+  }
+
+  // Tema Tangerine: cinza com laranja.
+  {
+    QApplication::setStyle(u"Fusion"_s);
+    const QColor bg(0x0c, 0x0c, 0x0d), panel(0x19, 0x19, 0x1b), raised(0x28, 0x28, 0x2b), text(0xea, 0xea, 0xea), dim(0x74, 0x74, 0x78), accent(0xf2, 0x6b, 0x38);
+    QPalette p;
+    p.setColor(QPalette::Window, panel);
+    p.setColor(QPalette::WindowText, text);
+    p.setColor(QPalette::Base, bg);
+    p.setColor(QPalette::AlternateBase, QColor(0x12, 0x12, 0x13));
+    p.setColor(QPalette::Text, text);
+    p.setColor(QPalette::Button, raised);
+    p.setColor(QPalette::ButtonText, text);
+    p.setColor(QPalette::ToolTipBase, raised);
+    p.setColor(QPalette::ToolTipText, text);
+    p.setColor(QPalette::PlaceholderText, dim);
+    p.setColor(QPalette::Highlight, accent);
+    p.setColor(QPalette::HighlightedText, Qt::white);
+    p.setColor(QPalette::Link, accent);
+    p.setColor(QPalette::Light, raised);
+    p.setColor(QPalette::Midlight, raised);
+    p.setColor(QPalette::Mid, raised);
+    p.setColor(QPalette::Dark, bg);
+    p.setColor(QPalette::Shadow, bg);
+    p.setColor(QPalette::Disabled, QPalette::Text, dim);
+    p.setColor(QPalette::Disabled, QPalette::WindowText, dim);
+    p.setColor(QPalette::Disabled, QPalette::ButtonText, dim);
+    QApplication::setPalette(p);
   }
 
   // Resources

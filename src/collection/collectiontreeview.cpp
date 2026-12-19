@@ -152,8 +152,8 @@ void CollectionTreeView::paintEvent(QPaintEvent *event) {
     // Draw the other text
     p.setFont(QFont());
 
-    const QRect text_rect(0, title_rect.bottom() + 5, rect.width(), metrics.height());
-    p.drawText(text_rect, Qt::AlignHCenter, EmptyText());
+    const QRect text_rect(12, title_rect.bottom() + 8, rect.width() - 24, metrics.height() * 3);
+    p.drawText(text_rect, Qt::AlignHCenter | Qt::TextWordWrap, EmptyText());
   }
   else {
     QTreeView::paintEvent(event);

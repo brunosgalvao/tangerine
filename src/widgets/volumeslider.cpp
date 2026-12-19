@@ -127,35 +127,24 @@ void VolumeSlider::paintEvent(QPaintEvent *e) {
   // The gradient and inset pixmaps are generated at the widget width, so the fill and the handle reach the end of the track at 100% volume with any widget width.
   // The artwork has a fixed native size of 112x36.
 
-  // The pixmaps have device pixels, so they are drawn again when the device pixel ratio changed, like when the window was moved to another screen.
-  const qreal device_pixel_ratio = devicePixelRatioF();
-
-  // The pixmaps are drawn again with new theme colors in changeEvent(), here only for a new width or device pixel ratio.
-  if (qRound(pixmap_inset_.deviceIndependentSize().width()) != width() || !qFuzzyCompare(pixmap_inset_.devicePixelRatio(), device_pixel_ratio)) {
-    pixmap_inset_ = drawVolumePixmap(width());
-  }
-  if (qRound(pixmap_gradient_.deviceIndependentSize().width()) != width() || !qFuzzyCompare(pixmap_gradient_.devicePixelRatio(), device_pixel_ratio)) {
-    generateGradient(width());
-  }
-
-  // The fill and the handle both end at the same position in the track.
+  // Tangerine: barra lisa e arredondada.
   const int track_left = trackLeft();
   const int offset = track_left + static_cast<int>(static_cast<double>((trackRight() - track_left) * value()) / std::max(1, maximum()));
+  const int y = height() / 2 + 4;
 
-  // The width of the part of the gradient is in device pixels of the pixmap.
-  p.drawPixmap(0, 0, pixmap_gradient_, 0, 0, qRound(offset * pixmap_gradient_.devicePixelRatio()), 0);
-  p.drawPixmap(0, 0, pixmap_inset_);
-  // The handle is kept inside the widget, since it's wider than the space before and after the track, so it would be clipped at 0% and 100%.
-  const int handle_width = handle_pixmaps_.value(0).width();
-  p.drawPixmap(std::clamp(offset - handle_width / 2, 0, std::max(0, width() - handle_width)), 0, handle_pixmaps_[anim_count_]);
+  p.setRenderHint(QPainter::Antialiasing);
+  p.setPen(Qt::NoPen);
+  p.setBrush(QColor(0x33, 0x33, 0x37));
+  p.drawRoundedRect(QRectF(track_left, y - 2, trackRight() - track_left, 4), 2, 2);
+  p.setBrush(QColor(0xf2, 0x6b, 0x38));
+  p.drawRoundedRect(QRectF(track_left, y - 2, offset - track_left, 4), 2, 2);
+  p.setBrush(QColor(0xea, 0xea, 0xea));
+  p.drawEllipse(QPointF(offset, y), 6, 6);
 
-  // Draw percentage number, or "Muted" in its place when muted
   p.setPen(palette().color(QPalette::Normal, QPalette::Text));
   p.setFont(volume_font_);
-
   const QString text = muted_ ? tr("Muted") : QString::number(value()) + QLatin1Char('%');
-  const QRect rect(0, 0, 34, 15);
-  p.drawText(rect, Qt::AlignRight | Qt::AlignVCenter, text);
+  p.drawText(QRect(0, 0, 34, 15), Qt::AlignRight | Qt::AlignVCenter, text);
 
 }
 

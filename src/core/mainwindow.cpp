@@ -1132,7 +1132,7 @@ MainWindow::MainWindow(Application *app,
         sponsor_message->set_settings_group(QLatin1String(MainWindowSettings::kSettingsGroup));
         sponsor_message->set_do_not_show_message_again(QLatin1String(MainWindowSettings::kDoNotShowSponsorMessage));
         sponsor_message->setAttribute(Qt::WA_DeleteOnClose);
-        sponsor_message->ShowMessage(tr("Sponsoring Strawberry"), tr("Strawberry is free and open source software. If you like Strawberry, please consider sponsoring the project. For more information about sponsorship see our website %1").arg(u"<a href= \"https://www.strawberrymusicplayer.org/\">www.strawberrymusicplayer.org</a>"_s), IconLoader::Load(u"dialog-information"_s));
+        sponsor_message->ShowMessage(u"Sobre a Tangerine"_s, u"A Tangerine é um projeto em cima do Strawberry Music Player, software livre criado por Jonas Kvinge e colaboradores. Aqui mudam o nome e a aparência. Se você gostar, considere patrocinar o Strawberry: %1"_s.arg(u"<a href= \"https://www.strawberrymusicplayer.org/\">www.strawberrymusicplayer.org</a>"_s), IconLoader::Load(u"strawberry"_s));
       }
     }
   }

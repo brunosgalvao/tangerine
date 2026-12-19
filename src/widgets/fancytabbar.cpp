@@ -161,43 +161,23 @@ void FancyTabBar::paintEvent(QPaintEvent *pe) {
     QRect tabrect = tabRect(index);
     QRect selectionRect = tabrect;
     if (selected) {
-      // Selection highlight
       p.save();
-      QLinearGradient grad(selectionRect.topLeft(), selectionRect.topRight());
-      grad.setColorAt(0, QColor(255, 255, 255, 140));
-      grad.setColorAt(1, QColor(255, 255, 255, 210));
-      p.fillRect(selectionRect.adjusted(0, 0, 0, -1), grad);
+      p.setRenderHint(QPainter::Antialiasing);
+      p.setPen(Qt::NoPen);
+      p.setBrush(QColor(0x28, 0x28, 0x2b));
+      p.drawRoundedRect(selectionRect.adjusted(5, 2, -5, -2), 10, 10);
+      p.setBrush(QColor(0xf2, 0x6b, 0x38));
+      p.drawRoundedRect(QRect(selectionRect.left(), selectionRect.center().y() - 12, 3, 24), 1, 1);
       p.restore();
-
-      // shadow lines
-      p.setPen(QColor(0, 0, 0, 110));
-      p.drawLine(selectionRect.topLeft()    + QPoint(1, -1), selectionRect.topRight()    - QPoint(0, 1));
-      p.drawLine(selectionRect.bottomLeft(), selectionRect.bottomRight());
-      p.setPen(QColor(0, 0, 0, 40));
-      p.drawLine(selectionRect.topLeft(),    selectionRect.bottomLeft());
-
-      // highlights
-      p.setPen(QColor(255, 255, 255, 50));
-      p.drawLine(selectionRect.topLeft()    + QPoint(0, -2), selectionRect.topRight()    - QPoint(0, 2));
-      p.drawLine(selectionRect.bottomLeft() + QPoint(0, 1),  selectionRect.bottomRight() + QPoint(0, 1));
-      p.setPen(QColor(255, 255, 255, 40));
-      p.drawLine(selectionRect.topLeft()    + QPoint(0, 0),  selectionRect.topRight());
-      p.drawLine(selectionRect.topRight()   + QPoint(0, 1),  selectionRect.bottomRight() - QPoint(0, 1));
-      p.drawLine(selectionRect.bottomLeft() + QPoint(0, -1), selectionRect.bottomRight() - QPoint(0, 1));
-
     }
 
     // Mouse hover effect
     if (!selected && index == mouseHoverTabIndex && isTabEnabled(index)) {
       p.save();
-      QLinearGradient grad(selectionRect.topLeft(),  selectionRect.topRight());
-      grad.setColorAt(0, Qt::transparent);
-      grad.setColorAt(0.5, QColor(255, 255, 255, 40));
-      grad.setColorAt(1, Qt::transparent);
-      p.fillRect(selectionRect, grad);
-      p.setPen(QPen(grad, 1.0));
-      p.drawLine(selectionRect.topLeft(),     selectionRect.topRight());
-      p.drawLine(selectionRect.bottomRight(), selectionRect.bottomLeft());
+      p.setRenderHint(QPainter::Antialiasing);
+      p.setPen(Qt::NoPen);
+      p.setBrush(QColor(255, 255, 255, 14));
+      p.drawRoundedRect(selectionRect.adjusted(5, 2, -5, -2), 10, 10);
       p.restore();
     }
 
@@ -235,20 +215,9 @@ void FancyTabBar::paintEvent(QPaintEvent *pe) {
 
       p.setTransform(m);
 
-      QFont boldFont(p.font());
-      boldFont.setBold(true);
-      p.setFont(boldFont);
-
-      // Text drop shadow color
-      p.setPen(selected ? QColor(255, 255, 255, 160) : QColor(0, 0, 0, 110));
-      p.translate(0, 3);
+      p.translate(0, 2);
+      p.setPen(selected ? QColor(0xf2, 0x6b, 0x38) : QColor(0x9a, 0x9a, 0x9f));
       p.drawText(tabrectText, textFlags, TabText(index));
-
-      // Text foreground color
-      p.translate(0, -1);
-      p.setPen(selected ? QColor(60, 60, 60) : Utilities::StylePanelTextColor());
-      p.drawText(tabrectText, textFlags, TabText(index));
-
 
       // Draw the icon
       QRect tabrectIcon;

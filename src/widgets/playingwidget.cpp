@@ -98,7 +98,7 @@ PlayingWidget::PlayingWidget(QWidget *parent)
   s.beginGroup(kSettingsGroup);
   const int mode = s.value(kMode, static_cast<int>(Mode::LargeSongDetails)).toInt();
   mode_ = mode == static_cast<int>(Mode::SmallSongDetails) ? Mode::SmallSongDetails : Mode::LargeSongDetails;
-  fit_width_ = s.value(kFitCoverWidth, false).toBool();
+  fit_width_ = s.value(kFitCoverWidth, true).toBool();
   s.endGroup();
 
   // Accept drops for setting album art
